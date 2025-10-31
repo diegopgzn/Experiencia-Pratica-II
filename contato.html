@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <img src="img/logo.svg" alt="Logo" height="40" />
+      <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="projetos.html">Projetos</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top: var(--space-5);">
+    <h1>Fale Conosco</h1>
+    <form id="contatoForm" novalidate>
+      <div class="form-group">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" name="nome" required placeholder="Seu nome" />
+        <span class="error">Campo obrigatório</span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required placeholder="seu@email.com" />
+        <span class="error">Insira um e-mail válido</span>
+      </div>
+
+      <div class="form-group">
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="5" required placeholder="Digite sua mensagem"></textarea>
+        <span class="error">Mensagem obrigatória</span>
+      </div>
+
+      <button type="submit" class="button">Enviar</button>
+    </form>
+  </main>
+
+  <footer style="margin-top: var(--space-6); text-align:center; padding: var(--space-2); background: var(--color-neutral-900); color: white;">
+    <p>© 2025 - Projeto CSS3 | Desenvolvido por Seu Nome</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById("contatoForm");
+    form.addEventListener("submit", (e) => {
+      const inputs = form.querySelectorAll("input, textarea");
+      let valido = true;
+      inputs.forEach((input) => {
+        const error = input.nextElementSibling;
+        if (!input.checkValidity()) {
+          error.style.display = "block";
+          valido = false;
+        } else {
+          error.style.display = "none";
+        }
+      });
+      if (!valido) e.preventDefault();
+    });
+  </script>
+</body>
+</html>

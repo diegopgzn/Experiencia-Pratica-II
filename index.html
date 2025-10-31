@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma - Entrega II</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <img src="img/logo.svg" alt="Logo" height="40" />
+      <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li class="has-submenu">
+            <a href="#">Projetos ▾</a>
+            <ul class="submenu">
+              <li><a href="projetos.html">Meus Projetos</a></li>
+              <li><a href="#">Em andamento</a></li>
+              <li><a href="#">Concluídos</a></li>
+            </ul>
+          </li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid-12" style="margin-top: var(--space-4);">
+      <div class="card" style="grid-column: span 4;">
+        <h3>Projeto 1</h3>
+        <p>Descrição breve do projeto...</p>
+        <button class="button">Ver mais</button>
+      </div>
+      <div class="card" style="grid-column: span 4;">
+        <h3>Projeto 2</h3>
+        <p>Descrição breve do projeto...</p>
+        <button class="button">Ver mais</button>
+      </div>
+      <div class="card" style="grid-column: span 4;">
+        <h3>Projeto 3</h3>
+        <p>Descrição breve do projeto...</p>
+        <button class="button">Ver mais</button>
+      </div>
+    </section>
+
+    <div class="alert alert-success" style="margin-top: var(--space-4);">
+      Formulário enviado com sucesso!
+    </div>
+  </main>
+
+  <footer style="margin-top: var(--space-6); text-align:center; padding: var(--space-2); background: var(--color-neutral-900); color: white;">
+    <p>© 2025 - Projeto CSS3 | Desenvolvido por Seu Nome</p>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navMenu = document.querySelector(".nav-menu");
+    menuToggle.addEventListener("click", () => navMenu.classList.toggle("active"));
+
+    const submenuParent = document.querySelector(".has-submenu > a");
+    submenuParent.addEventListener("click", (e) => {
+      e.preventDefault();
+      submenuParent.nextElementSibling.classList.toggle("open");
+    });
+  </script>
+</body>
+</html>
